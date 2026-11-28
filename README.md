@@ -94,27 +94,186 @@ An Industrial IoT platform combining **edge devices, environmental sensing, auto
 
 ---
 
-### 🤖 ROS 2-Based Smart Surveillance Rover
+## 🔌 Embedded Systems at a Glance
 
-![ROS 2](https://img.shields.io/badge/ROS_2-22314E?style=flat-square&logo=ros&logoColor=white)
-![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white)
-![Arduino](https://img.shields.io/badge/Arduino-00878F?style=flat-square&logo=arduino&logoColor=white)
-![Computer Vision](https://img.shields.io/badge/Computer_Vision-7C3AED?style=flat-square)
-![IoT](https://img.shields.io/badge/IoT-0891B2?style=flat-square)
+<!-- Animated embedded system signal flow — rendered as SVG, works on GitHub -->
+<p align="center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 180" width="820" height="180">
+  <defs>
+    <style>
+      .label { font-family: 'Fira Code', 'Courier New', monospace; font-size: 11px; fill: #CBD5E1; }
+      .sublabel { font-family: 'Fira Code', 'Courier New', monospace; font-size: 9px; fill: #64748B; }
+      .box { rx: 8; ry: 8; }
 
-A Raspberry Pi-based mobile rover integrating **ROS 2, motor control, ultrasonic sensing, camera streaming, and a real-time web dashboard**.
+      /* pulse dot travelling along the data path */
+      @keyframes travel {
+        0%   { transform: translateX(0px);   opacity: 0; }
+        5%   { opacity: 1; }
+        95%  { opacity: 1; }
+        100% { transform: translateX(620px); opacity: 0; }
+      }
+      .dot { animation: travel 3.6s cubic-bezier(.4,0,.6,1) infinite; }
 
-<details>
-<summary><b>⚙️ Project highlights</b></summary>
+      /* individual node heartbeat */
+      @keyframes pulse { 0%,100% { opacity:.85; } 50% { opacity:1; } }
+      .n1 { animation: pulse 2.0s ease-in-out infinite; }
+      .n2 { animation: pulse 2.0s ease-in-out infinite .4s; }
+      .n3 { animation: pulse 2.0s ease-in-out infinite .8s; }
+      .n4 { animation: pulse 2.0s ease-in-out infinite 1.2s; }
+      .n5 { animation: pulse 2.0s ease-in-out infinite 1.6s; }
 
-- ROS 2 architecture on Raspberry Pi 3B
-- Arduino motor controller and L298N motor driver
-- Ultrasonic obstacle detection and Pi Camera
-- Real-time web dashboard and remote rover control
+      /* blinking status LED */
+      @keyframes blink { 0%,49%,100% { opacity:1; } 50%,99% { opacity:.15; } }
+      .led { animation: blink 1.1s step-start infinite; }
 
-</details>
+      /* waveform oscillation */
+      @keyframes wave {
+        0%   { d: path("M0 10 Q8 0 16 10 Q24 20 32 10 Q40 0 48 10 Q56 20 64 10"); }
+        50%  { d: path("M0 10 Q8 20 16 10 Q24 0 32 10 Q40 20 48 10 Q56 0 64 10"); }
+        100% { d: path("M0 10 Q8 0 16 10 Q24 20 32 10 Q40 0 48 10 Q56 20 64 10"); }
+      }
+      .sig { animation: wave 1.6s ease-in-out infinite; fill: none; stroke: #22D3EE; stroke-width: 1.8; }
+    </style>
 
-**[Explore on my portfolio →](https://kalanahimash.vercel.app/)**
+    <!-- reusable gradients -->
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E7490"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B21B6"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BE185D"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#92400E"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="gtrack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#7C3AED" stop-opacity=".6"/>
+      <stop offset="70%" stop-color="#EC4899" stop-opacity=".6"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- dark background -->
+  <rect width="820" height="180" rx="14" fill="#0D1117"/>
+
+  <!-- connector track -->
+  <rect x="100" y="88" width="620" height="4" rx="2" fill="url(#gtrack)" opacity=".5"/>
+
+  <!-- travelling data pulse -->
+  <g transform="translate(100,88)">
+    <circle class="dot" cx="0" cy="2" r="5" fill="#22D3EE" filter="url(#glow)"/>
+  </g>
+
+  <!-- NODE 1 — Sensor -->
+  <g class="n1">
+    <rect x="10" y="54" width="90" height="72" rx="8" fill="url(#g1)" opacity=".9"/>
+    <text x="55" y="75" text-anchor="middle" class="label" font-weight="600" fill="#fff">SENSOR</text>
+    <!-- tiny waveform -->
+    <g transform="translate(20,82)">
+      <path class="sig" d="M0 10 Q8 0 16 10 Q24 20 32 10 Q40 0 48 10 Q56 20 64 10"/>
+    </g>
+    <text x="55" y="116" text-anchor="middle" class="sublabel">I²C / SPI</text>
+    <circle class="led" cx="82" cy="62" r="4" fill="#4ADE80"/>
+  </g>
+
+  <!-- NODE 2 — MCU -->
+  <g class="n2">
+    <rect x="140" y="44" width="100" height="92" rx="8" fill="url(#g2)" opacity=".9"/>
+    <text x="190" y="68" text-anchor="middle" class="label" font-weight="600" fill="#fff">STM32</text>
+    <text x="190" y="82" text-anchor="middle" class="sublabel">Microcontroller</text>
+    <!-- cpu grid -->
+    <g transform="translate(158,88)" fill="none" stroke="#C4B5FD" stroke-width="1" opacity=".7">
+      <rect x="0" y="0" width="64" height="32" rx="3"/>
+      <line x1="21" y1="0" x2="21" y2="32"/><line x1="43" y1="0" x2="43" y2="32"/>
+      <line x1="0" y1="11" x2="64" y2="11"/><line x1="0" y1="22" x2="64" y2="22"/>
+    </g>
+    <text x="190" y="136" text-anchor="middle" class="sublabel">FreeRTOS</text>
+  </g>
+
+  <!-- NODE 3 — Comms -->
+  <g class="n3">
+    <rect x="280" y="54" width="100" height="72" rx="8" fill="url(#g1)" opacity=".85"/>
+    <text x="330" y="78" text-anchor="middle" class="label" font-weight="600" fill="#fff">COMMS</text>
+    <text x="330" y="93" text-anchor="middle" class="sublabel">RS485 · CAN</text>
+    <text x="330" y="106" text-anchor="middle" class="sublabel">UART · MQTT</text>
+    <!-- radio waves -->
+    <g transform="translate(306,110)" fill="none" stroke="#67E8F9" stroke-width="1.4" opacity=".8">
+      <path d="M24 10 Q24 0 24 0"/>
+      <path d="M18 14 Q12 6 24 0 Q36 6 30 14"/>
+      <path d="M12 20 Q2 10 24 0 Q46 10 36 20"/>
+    </g>
+  </g>
+
+  <!-- NODE 4 — Edge AI -->
+  <g class="n4">
+    <rect x="420" y="44" width="100" height="92" rx="8" fill="url(#g3)" opacity=".9"/>
+    <text x="470" y="68" text-anchor="middle" class="label" font-weight="600" fill="#fff">EDGE AI</text>
+    <text x="470" y="82" text-anchor="middle" class="sublabel">TinyML · OpenCV</text>
+    <!-- neural net dots -->
+    <g transform="translate(438,90)">
+      <g fill="#FBCFE8">
+        <circle cx="8"  cy="8"  r="3.5"/><circle cx="8"  cy="22" r="3.5"/>
+        <circle cx="28" cy="4"  r="3.5"/><circle cx="28" cy="15" r="3.5"/><circle cx="28" cy="26" r="3.5"/>
+        <circle cx="48" cy="8"  r="3.5"/><circle cx="48" cy="22" r="3.5"/>
+      </g>
+      <g stroke="#EC4899" stroke-width=".9" opacity=".6">
+        <line x1="8" y1="8"  x2="28" y2="4"/><line x1="8" y1="8"  x2="28" y2="15"/><line x1="8" y1="8"  x2="28" y2="26"/>
+        <line x1="8" y1="22" x2="28" y2="4"/><line x1="8" y1="22" x2="28" y2="15"/><line x1="8" y1="22" x2="28" y2="26"/>
+        <line x1="28" y1="4" x2="48" y2="8"/><line x1="28" y1="15" x2="48" y2="8"/><line x1="28" y1="15" x2="48" y2="22"/>
+        <line x1="28" y1="26" x2="48" y2="22"/>
+      </g>
+    </g>
+    <text x="470" y="136" text-anchor="middle" class="sublabel">Inference</text>
+  </g>
+
+  <!-- NODE 5 — IoT Gateway -->
+  <g class="n5">
+    <rect x="560" y="54" width="100" height="72" rx="8" fill="url(#g4)" opacity=".9"/>
+    <text x="610" y="75" text-anchor="middle" class="label" font-weight="600" fill="#fff">IoT GW</text>
+    <text x="610" y="89" text-anchor="middle" class="sublabel">Raspberry Pi</text>
+    <!-- cloud icon -->
+    <g transform="translate(583,96)" fill="#6EE7B7" opacity=".85">
+      <path d="M6 22 Q0 22 0 16 Q0 10 6 10 Q6 4 14 4 Q20 4 22 10 Q28 10 28 16 Q28 22 22 22 Z"/>
+    </g>
+    <text x="610" y="128" text-anchor="middle" class="sublabel">Dashboard</text>
+  </g>
+
+  <!-- NODE 6 — Cloud / SCADA -->
+  <g class="n1">
+    <rect x="700" y="54" width="110" height="72" rx="8" fill="url(#g5)" opacity=".9"/>
+    <text x="755" y="75" text-anchor="middle" class="label" font-weight="600" fill="#fff">CLOUD</text>
+    <text x="755" y="89" text-anchor="middle" class="sublabel">InfluxDB · Grafana</text>
+    <!-- bar chart -->
+    <g transform="translate(718,96)" fill="#FDE68A" opacity=".8">
+      <rect x="0"  y="14" width="10" height="10"/>
+      <rect x="13" y="8"  width="10" height="16"/>
+      <rect x="26" y="4"  width="10" height="20"/>
+      <rect x="39" y="10" width="10" height="14"/>
+      <rect x="52" y="2"  width="10" height="22"/>
+      <rect x="65" y="7"  width="10" height="17"/>
+    </g>
+    <text x="755" y="128" text-anchor="middle" class="sublabel">Analytics</text>
+  </g>
+
+  <!-- bottom caption -->
+  <text x="410" y="168" text-anchor="middle" font-family="'Fira Code',monospace" font-size="10" fill="#475569">
+    Sensor → MCU → Comms → Edge AI → IoT Gateway → Cloud
+  </text>
+</svg>
+</p>
+
+---
 
 ## 🛠️ Technical Toolkit
 
