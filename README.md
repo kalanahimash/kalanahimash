@@ -94,40 +94,27 @@ An Industrial IoT platform combining **edge devices, environmental sensing, auto
 
 ---
 
-## 🔌 Embedded Systems at a Glance
+### 🤖 ROS 2-Based Smart Surveillance Rover
 
-<!-- Animated typing banner — pipeline overview -->
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=15&duration=2800&pause=800&color=22D3EE&center=true&vCenter=true&width=760&height=40&lines=Sensor+%E2%86%92+MCU+%E2%86%92+Comms+%E2%86%92+Edge+AI+%E2%86%92+IoT+Gateway+%E2%86%92+Cloud;STM32+%7C+ESP32+%7C+Raspberry+Pi+%7C+Arduino;FreeRTOS+%7C+UART+%7C+I%C2%B2C+%7C+SPI+%7C+CAN+%7C+RS485;MQTT+%7C+Modbus+RTU+%7C+TCP%2FIP+%7C+WebSocket;TinyML+%7C+OpenCV+%7C+Edge+Inference" alt="Embedded systems pipeline animation" width="100%" />
-</p>
+![ROS 2](https://img.shields.io/badge/ROS_2-22314E?style=flat-square&logo=ros&logoColor=white)
+![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white)
+![Arduino](https://img.shields.io/badge/Arduino-00878F?style=flat-square&logo=arduino&logoColor=white)
+![Computer Vision](https://img.shields.io/badge/Computer_Vision-7C3AED?style=flat-square)
+![IoT](https://img.shields.io/badge/IoT-0891B2?style=flat-square)
 
-<!-- Technology node badges — the pipeline visualised as labelled stops -->
-<p align="center">
-  <img src="https://img.shields.io/badge/🔬_SENSOR-I²C_·_SPI_·_ADC-0891B2?style=for-the-badge" alt="Sensor — I2C, SPI, ADC" />
-  <img src="https://img.shields.io/badge/→-555?style=flat-square" alt="arrow" />
-  <img src="https://img.shields.io/badge/⚙️_MCU-STM32_·_ESP32_·_FreeRTOS-7C3AED?style=for-the-badge" alt="MCU — STM32, ESP32, FreeRTOS" />
-  <img src="https://img.shields.io/badge/→-555?style=flat-square" alt="arrow" />
-  <img src="https://img.shields.io/badge/📡_COMMS-RS485_·_CAN_·_MQTT-0891B2?style=for-the-badge" alt="Comms — RS485, CAN, MQTT" />
-</p>
-<p align="center">
-  <img src="https://img.shields.io/badge/→-555?style=flat-square" alt="arrow" />
-  <img src="https://img.shields.io/badge/🧠_EDGE_AI-TinyML_·_OpenCV-EC4899?style=for-the-badge" alt="Edge AI — TinyML, OpenCV" />
-  <img src="https://img.shields.io/badge/→-555?style=flat-square" alt="arrow" />
-  <img src="https://img.shields.io/badge/🍓_IoT_GW-Raspberry_Pi_·_FastAPI-059669?style=for-the-badge" alt="IoT Gateway — Raspberry Pi, FastAPI" />
-  <img src="https://img.shields.io/badge/→-555?style=flat-square" alt="arrow" />
-  <img src="https://img.shields.io/badge/☁️_CLOUD-InfluxDB_·_Grafana-D97706?style=for-the-badge" alt="Cloud — InfluxDB, Grafana" />
-</p>
+A Raspberry Pi-based mobile rover integrating **ROS 2, motor control, ultrasonic sensing, camera streaming, and a real-time web dashboard**.
 
-<!-- Animated snake / contribution graph -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kalanahimash/kalanahimash/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/kalanahimash/kalanahimash/output/github-contribution-grid-snake.svg" />
-    <img alt="GitHub contribution snake animation" src="https://raw.githubusercontent.com/kalanahimash/kalanahimash/output/github-contribution-grid-snake-dark.svg" width="100%" />
-  </picture>
-</p>
+<details>
+<summary><b>⚙️ Project highlights</b></summary>
 
----
+- ROS 2 architecture on Raspberry Pi 3B
+- Arduino motor controller and L298N motor driver
+- Ultrasonic obstacle detection and Pi Camera
+- Real-time web dashboard and remote rover control
+
+</details>
+
+**[Explore on my portfolio →](https://kalanahimash.vercel.app/)**
 
 ## 🛠️ Technical Toolkit
 
